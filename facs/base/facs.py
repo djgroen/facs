@@ -723,7 +723,7 @@ class Ecosystem:
         self.household_isolation_multiplier = 1.0
         self.print_isolation_rate(
             "Household isolation with multiplier {}".format(
-                self.self_isolation_multiplier
+                self.self_household_isolation_multiplier
             )
         )
 

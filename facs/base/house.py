@@ -128,3 +128,4 @@ class House:
                 if a.age == age:
                     if a.status == "susceptible":
                         a.infect(e, severity="exposed")
+                        return
