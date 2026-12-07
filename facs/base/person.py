@@ -208,6 +208,9 @@ class Person:
         """Infect a person."""
         # severity can be overridden to infectious when rigidly inserting cases.
         # but by default, it should be exposed.
+        if self.status != "susceptible":
+            print("ERROR: Attempted infection on non-susceptible person.", file=sys.stderr)
+            sys.exit()
         self.status = severity
         self.status_change_time = e.time
         self.mild_version = True
