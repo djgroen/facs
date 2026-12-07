@@ -27,8 +27,8 @@ class Disease:
 
     hospital: list[float] = field(default_factory=list, init=False, repr=False)
     mortality: list[float] = field(default_factory=list, init=False, repr=False)
-    mutations: dict[str, dict] = field(default_factory=list, init=False, repr=False)
-    genotypes: dict[str, dict] = field(default_factory=list, init=False, repr=False)
+    mutations: dict[str, dict] = field(default_factory=dict, init=False, repr=False)
+    genotypes: dict[str, dict] = field(default_factory=dict, init=False, repr=False)
 
     def __post_init__(self):
         """Ensure that all the parameters are positive floats."""

@@ -430,11 +430,6 @@ class Ecosystem:
             )
         # print("loc inf min:", self.loc_inf_minutes, type(self.loc_inf_minutes[0]))
 
-    def _get_house_rank(self, i):
-        rank = -1
-        while i >= self.house_slice_offsets[i]:
-            rank += 1
-        return rank
 
     def evolve(self, reduce_stochasticity=False):
         self.num_infections_today = 0
