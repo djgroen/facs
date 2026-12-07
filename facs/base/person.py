@@ -113,18 +113,20 @@ class Person:
         """Vaccinate a person."""
 
         self.status_change_time = time  # necessary if vaccines give temporary immunity.
+        phase_duration = vac_duration
         if vac_duration > 0:
             if vac_duration > 100:
-                self.phase_duration = np.random.gamma(vac_duration / 20.0, 20.0)
+                phase_duration = np.random.gamma(vac_duration / 20.0, 20.0)
                 # shape parameter is changed with variable, scale parameter is kept
                 # fixed at 20 (assumption).
 
             else:
-                self.phase_duration = np.poisson(vac_duration)
+                phase_duration = np.random.poisson(vac_duration)
 
         if self.status == "susceptible":
             if probability(vac_no_transmission):
                 self.status = "immune"
+                self.phase_duration = vac_duration
             elif probability(vac_no_symptoms):
                 self.symptoms_suppressed = True
         # print("vac", self.status, self.symptoms_suppressed, self.phase_duration)
