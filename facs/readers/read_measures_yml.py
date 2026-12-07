@@ -97,5 +97,5 @@ def read_measures_yml(e, data_dir="covid_data", ymlfile=None):
             e.hospital_protection_factor = 1.0 - float(dm["hospital_protection_factor"])
 
         if "track_trace_efficiency" in dm:
-            e.track_trace__multiplier = 1.0 - float(dm["track_trace_efficiency"])
+            e.track_trace_multiplier = 1.0 - float(dm["track_trace_efficiency"])
 
