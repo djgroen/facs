@@ -237,7 +237,7 @@ class Person:
         self.status = "recovered"
         self.status_change_time = e.time
         e.num_recoveries_today = log_recovery(
-            e.time, self.location.location_x, self.location.location_x, location, e.rank
+            e.time, self.location.location_x, self.location.location_y, location, e.rank
         )
 
     def progress_condition(self, e, t, disease: Disease):

@@ -23,7 +23,7 @@ def read_measures_yml(e, data_dir="covid_data", ymlfile=None):
     with open(ymlfile, encoding="utf-8") as f:
         m = yaml.safe_load(f)
 
-    if m["keyworker_fraction"]:
+    if "keyworker_fraction" in m.keys():
         e.keyworker_fraction = float(m["keyworker_fraction"])
 
     date_format = m["date_format"]
