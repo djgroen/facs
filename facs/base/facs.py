@@ -117,7 +117,7 @@ class Ecosystem:
         self.airflow_outdoors = 0.028  # assuming x4: x20 from the literature but also that people occupy only 20% of the park space on average
 
         self.external_travel_multiplier = 1.0  # Can be adjusted to introduce peaks in external travel, e.g. during holiday returns or major events (Euros).
-        self.external_infection_ratio = 0.5  # May be changed at runtime. Base assumption is that there are 300% extra external visitors, and that 1% of them have COVID. Only applies to transport for now.
+        self.external_infection_ratio = 0.03  # May be changed at runtime. Base assumption is that there are 300% extra external visitors, and that 1% of them have COVID. Only applies to transport for now.
         # The external visitor ratio is inflated for now to also reflect external visitors in other settings (which could be implemented later).
 
         # Settings
@@ -529,7 +529,7 @@ class Ecosystem:
         # process visits for the current day (spread infection).
         for lk in self.locations:
             if lk in self.closures:
-                if self.closures[lk] < self.time:
+                if self.closures[lk] <= self.time:
                     continue
             for l in self.locations[lk]:
                 l.evolve(self, reduce_stochasticity)
@@ -547,8 +547,9 @@ class Ecosystem:
         self.seasonal_effect = self.get_seasonal_effect()
 
     def addHouse(self, name, x, y, num_households=1):
+        if self.disease is None: raise RuntimeError("Set eco.disease before adding houses")
         house = House(x, y)
-        house.add_households(self.household_size, self.ages, num_households)
+        house.add_households(self.household_size, self.ages, num_households, disease=self.disease)
         self.num_agents += house.total_size
         self.houses.append(house)
 

@@ -33,7 +33,7 @@ def read_cases_csv(e, csvfile, date_format="%m/%d/%Y", start_date="3/18/2020"):
                 if day < 0 and day > -period_to_rec:
                     e.add_infection(
                         float(row[0]), float(row[1]), int(row[2]), day - period_to_hosp
-                    )
+                        ) #TODO: incorporate day-period_to_hosp in add_infection() and add_infections()
                     e.add_infections(
                         16, day - period_to_hosp
                     )  # 1 hospitalisation per 16.67 infections (0.06 prob).

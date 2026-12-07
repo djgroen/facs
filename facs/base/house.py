@@ -30,14 +30,14 @@ class House:
     total_size: int = 0
 
     def add_households(
-        self, household_size: int, ages: list[float], num_households: int
+        self, household_size: int, ages: list[float], num_households: int, disease=None
     ):
         """Add households to the house."""
 
         for _ in range(num_households):
             size = 1 + np.random.poisson(household_size - 1)
             self.total_size += size
-            self.households.append(Household(self, ages, size))
+            self.households.append(Household(self, ages, size, disease=disease))
 
     def increment_num_agents(self):
         """Add an agent to the house."""
@@ -62,7 +62,8 @@ class House:
         for l in building_types:
             if l not in e.locations.keys():
                 n.append(None)
-                print("WARNING: location type missing")
+                print(f"WARNING: location type missing at {l}")
+                continue
 
             if min([element.sqm for element in e.locations[l]]) <= 0:
                 print("WARNING: location type with 0 sqm")

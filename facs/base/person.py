@@ -6,7 +6,7 @@ import random
 import sys
 
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 import numpy as np
 import yaml
@@ -44,14 +44,6 @@ with open(f"{data_dir}/vaccinations.yml", encoding="utf-8") as f:
     vac_data = yaml.safe_load(f)
     antivax_chance = vac_data["antivax_fraction"]
 
-def load_disease_config(disease_yml_path):
-    disease_config = read_disease_yml(disease_yml_path)
-    return disease_config.immunity_duration, disease_config.immunity_fraction
-
-# Example of usage
-immune_duration, immunity_fraction = load_disease_config(f"{data_dir}/disease_measles.yml")
-
-
 @dataclass
 class Person:
     """Class for a person."""
@@ -78,6 +70,8 @@ class Person:
     job: int = field(init=False)
     groups: dict = field(init=False, default_factory=dict)
     hospital: Location = field(init=False)
+    disease: Optional[Disease] = None      # NEW (needs `from typing import Optional`,
+                                           # and Disease imported at runtime or under TYPE_CHECKING)
 
     def __post_init__(self):
         self.location.increment_num_agents()
@@ -86,9 +80,13 @@ class Person:
         if np.random.rand() < antivax_chance:  # 5% are antivaxxers.
             self.antivax = True
 
-        if np.random.rand() < 0.5:  # 50% immune initially
+        immunity_fraction = self.disease.immunity_fraction if self.disease else 0.0
+        immunity_duration = self.disease.immunity_duration if self.disease else -1
+
+        if np.random.rand() < immunity_fraction:
             self.status = "immune"
-            self.phase_duration = np.random.poisson(immune_duration)
+            if immunity_duration > 0:              # otherwise immunity is permanent
+                self.phase_duration = np.random.poisson(immunity_duration)
 
         self.age = np.random.choice(91, p=self.ages)  # age in years
         self.job = np.random.choice(4, 1, p=[0.865, 0.015, 0.08, 0.04])[0]
@@ -203,7 +201,7 @@ class Person:
 
     def get_mortality_chance(self, disease):
         """Get the mortality chance of a person."""
-        age = int(min(self.age, len(disease.hospital) - 1))
+        age = int(min(self.age, len(disease.mortality) - 1))
         return disease.mortality[age]
 
     def infect(self, e, severity="exposed", location_type="house"):

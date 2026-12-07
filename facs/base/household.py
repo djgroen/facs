@@ -37,8 +37,8 @@ class Household:
     house: House
     ages: list[float]
     size: Optional[int] = None
-
     agents: list[Person] = field(default_factory=list, init=False)
+    disease: Optional[Disease] = None          # NEW; Disease needs a TYPE_CHECKING import
 
     def __post_init__(self):
         """Post init function."""
@@ -53,7 +53,7 @@ class Household:
             warnings.warn(f"Household size {self.size} is greater than 4.")
 
         for _ in range(self.size):
-            self.agents.append(Person(self.house, self, self.ages))
+            self.agents.append(Person(self.house, self, self.ages, disease=self.disease))
 
     def get_infectious_count(self):
         """Get the number of infectious people in the household."""

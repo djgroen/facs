@@ -46,7 +46,6 @@ class Disease:
             "recovery_period",
             "mortality_period",
             "period_to_hospitalisation",
-            "immunity_duration",
         ]
 
         for attr in positive_attributes:

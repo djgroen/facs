@@ -27,7 +27,7 @@ def probability(prob):
 def get_random_int(high) -> int:
     """Return a random integer between 0 and high."""
 
-    if high < 0:
+    if high <= 0:
         raise ValueError("high must be greater than 0")
 
     return np.random.randint(0, high)
