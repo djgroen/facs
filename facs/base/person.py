@@ -236,7 +236,7 @@ class Person:
             # scale parameter is kept fixed at 20 (assumption).
         self.status = "recovered"
         self.status_change_time = e.time
-        e.num_recoveries_today = log_recovery(
+        e.num_recoveries_today += log_recovery(
             e.time, self.location.location_x, self.location.location_y, location, e.rank
         )
 
@@ -327,7 +327,7 @@ class Person:
                         # decease
                         if self.dying:
                             self.status = "dead"
-                            e.num_deaths_today = log_death(
+                            e.num_deaths_today += log_death(
                                 t,
                                 self.location.location_x,
                                 self.location.location_y,

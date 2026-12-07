@@ -434,6 +434,8 @@ class Ecosystem:
     def evolve(self, reduce_stochasticity=False):
         self.num_infections_today = 0
         self.num_hospitalisations_today = 0
+        self.num_recoveries_today = 0
+        self.num_deaths_today = 0
         self.vaccinations_today = 0
 
         if self.mode == "parallel" and reduce_stochasticity == True:
