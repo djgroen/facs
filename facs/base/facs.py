@@ -596,32 +596,26 @@ class Ecosystem:
     def remove_closures(self):
         self.closures = {}
 
-    def add_partial_closure(self, loc_type, fraction=0.8, exclude_people=False):
+    def add_partial_closure(self, loc_type, fraction=0.8):
         if loc_type == "school":
             fraction = min(fraction, 1.0 - self.keyworker_fraction)
-            if exclude_people:
-                for k, e in enumerate(self.houses):
-                    for hh in e.households:
-                        for a in hh.agents:
-                            if probability(fraction):
-                                a.school_from_home = True
-                            else:
-                                a.school_from_home = False
-            else:
-                needs.scale_needs(loc_type, 1.0 - fraction)
+            for k, e in enumerate(self.houses):
+                for hh in e.households:
+                    for a in hh.agents:
+                        if probability(fraction):
+                            a.school_from_home = True
+                        else:
+                            a.school_from_home = False
 
         elif loc_type == "office":
             fraction = min(fraction, 1.0 - self.keyworker_fraction)
-            if exclude_people:
-                for k, e in enumerate(self.houses):
-                    for hh in e.households:
-                        for a in hh.agents:
-                            if probability(fraction):
-                                a.work_from_home = True
-                            else:
-                                a.work_from_home = False
-            else:
-                needs.scale_needs(loc_type, 1.0 - fraction)
+            for k, e in enumerate(self.houses):
+                for hh in e.households:
+                    for a in hh.agents:
+                        if probability(fraction):
+                            a.work_from_home = True
+                        else:
+                            a.work_from_home = False
 
         else:
             if loc_type == "school_parttime":
@@ -671,7 +665,7 @@ class Ecosystem:
                     a.work_from_home = False
 
     def add_work_from_home(self, compliance=0.75):
-        self.add_partial_closure("office", compliance, exclude_people=True)
+        self.add_partial_closure("office", compliance)
         self.print_contact_rate("Work from home with {} compliance".format(compliance))
 
     def add_social_distance(
