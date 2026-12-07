@@ -704,9 +704,7 @@ class Ecosystem:
         for k, e in enumerate(self.contact_rate_multiplier):
             if e in ["supermarket", "shopping"]:  # 2M not practical, so we use 1M+.
                 m = dist_factor_tight * compliance + (1.0 - compliance)
-            if (
-                e in "house"
-            ):  # Intra-household interactions are boosted when there is SD outside (Imp Report 9)
+            elif e == "house":  # Intra-household interactions are boosted when there is SD outside (Imp Report 9)
                 m = 1.25
             else:  # Default is 2M social distancing.
                 m = dist_factor * compliance + (1.0 - compliance)
