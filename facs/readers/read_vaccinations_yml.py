@@ -27,7 +27,7 @@ def read_vaccinations_yml(e, base_date, data_dir, ymlfile, diseasefile):
                 f"immunity_duration not found in {diseasefile}, please add it."
             )
 
-        e.vac_duration = w["immunity_duration"]
+        e.vac_duration = v["vaccine_immunity_duration"]
 
         if e.vac_duration < 0:
             raise ValueError("immunity_duration cannot be negative")
