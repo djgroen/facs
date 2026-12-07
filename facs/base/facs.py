@@ -281,6 +281,8 @@ class Ecosystem:
             h = self.houses[i]
             for hh in h.households:
                 for a in hh.agents:
+                    if a.status != "susceptible":
+                        continue
                     if probability(infection_probability):  # Use new adjusted probability
                         a.infect(self, location_type="traffic")
                         num_inf += 1
@@ -705,7 +707,7 @@ class Ecosystem:
             if e in ["supermarket", "shopping"]:  # 2M not practical, so we use 1M+.
                 m = dist_factor_tight * compliance + (1.0 - compliance)
             elif e == "house":  # Intra-household interactions are boosted when there is SD outside (Imp Report 9)
-                m = 1.25
+                m = 1.25 * compliance + (1.0 - compliance)
             else:  # Default is 2M social distancing.
                 m = dist_factor * compliance + (1.0 - compliance)
 
