@@ -112,10 +112,10 @@ class House:
     def has_age_susceptible(self, age: int) -> bool:
         """Check if the house has an agent of a given age."""
 
-        for household in self.households:
-            for agent in household.agents:
-                if agent.age == age:
-                    if age.status == "susceptible":
+        for hh in self.households:
+            for a in hh.agents:
+                if a.age == age:
+                    if a.status == "susceptible":
                         return True
         return False
 
